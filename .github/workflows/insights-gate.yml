@@ -22,6 +22,8 @@ jobs:
           pip install beautifulsoup4 lxml pyyaml python-pptx python-docx playwright
           python -m playwright install --with-deps chromium
       - name: 関門を通す
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
         run: |
           python tools/check/site_gate.py --base origin/${{ github.base_ref }} --out gate.md
       - name: 結果を表示
