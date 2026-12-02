@@ -1,0 +1,29 @@
+# synapxis.jp の記事を反映する前の関門。
+# insights/ を変更するプルリクエストで自動的に走り、NG があればマージできない状態にする
+# （GitHub の Settings → Branches で main に「Require status checks」を設定して有効になる）。
+name: insights-gate
+on:
+  pull_request:
+    paths:
+      - 'insights/**'
+      - 'tools/check/**'
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # 先祖返りの検出に過去の版が要る
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 依存を入れる
+        run: |
+          pip install beautifulsoup4 lxml pyyaml python-pptx python-docx playwright
+          python -m playwright install --with-deps chromium
+      - name: 関門を通す
+        run: |
+          python tools/check/site_gate.py --base origin/${{ github.base_ref }} --out gate.md
+      - name: 結果を表示
+        if: always()
+        run: cat gate.md >> "$GITHUB_STEP_SUMMARY"

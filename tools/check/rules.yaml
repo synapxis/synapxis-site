@@ -1,0 +1,90 @@
+# SynapXis 成果物の機械チェック規則（公開してよい一般規則のみ）
+# 社名・顧客名・機密の数値など、公開リポジトリに置けないものは private_rules.yaml に書き、
+# --extra-rules または環境変数 SYNAPXIS_PRIVATE_RULES で読み込む。
+#
+# kinds: article（公開記事） slide（スライド） contract（契約書） external（対外文書全般） internal（社内資料）
+# targets: body heading caption footnote note comment（既定は body heading caption）
+# level: NG（直さないと出せない） 要確認（根拠を答えられれば残す） 推敲（文章の作法）
+rules:
+  - name: 漢数字の数量
+    pattern: '(?<![一-龥])(?:[一二三四五六七八九十百]+(?:割|県|業種|社|店|件|か月|カ月|ポイント|倍|番目|分の|項目|軸|段階|区分)|[四五六七八九十]つ)'
+    unless: '一つひとつ|十分|二人以上の世帯'
+    level: 推敲
+    fix: 数量はアラビア数字で書く（例：九つ→9つ、八割→8割）
+
+  - name: 弱い語尾
+    pattern: 'かもしれ(?:ません|ない)|と考えられ(?:ます|る)'
+    kinds: [slide, external, article]
+    level: 推敲
+    fix: 事実の範囲で言い切る。留保は末尾の補足へ
+
+  - name: 創作した世間の声
+    pattern: 'という声(?:が|を|も)|よく耳にする|と言われることが多い|という話をよく聞く'
+    kinds: [article, slide, external]
+    level: 要確認
+    fix: 実在の報道・記事で確認できる場合だけ残し、出典を示す
+
+  - name: 「業者」
+    pattern: '(?<![旅行事従同])業者'
+    level: 要確認
+    fix: 仲介会社など具体的な呼び方にする（不動産の仲介会社は必ず「仲介会社」）
+
+  - name: flaroの社名表記
+    pattern: '株式会社FLARO|FLARO社|FLARO\s*(?:が|は|の代表|様)'
+    unless: 'FLARO(?:勤怠|ES|CS|しらべ)'
+    level: NG
+    fix: 社名は小文字の「株式会社flaro」。大文字のFLAROは製品名だけ
+
+  - name: 1人会社の三人称
+    pattern: '当社の山口|弊社の山口|担当：'
+    kinds: [slide, external]
+    level: 推敲
+    fix: 本文は「私自身も」、表紙は「株式会社SynapXis　山口 敬人」
+
+  - name: 内部の呼称
+    pattern: 'Lv\s*[123１２３]|ショート版|フル版|処置群|対照群|残タスク|受領待ち|確認中|TODO|再検証'
+    kinds: [article, slide, external, contract]
+    level: NG
+    fix: 社内・作業の用語を対外文書に出さない（設問階層は「説明変数が何軸で何段階か」と書く）
+
+  - name: 落ちる（客が主語）
+    pattern: '(?:客|訪問者|旅行者|来店者)[^。、]{0,12}落ち(?:る|た)'
+    level: 推敲
+    fix: 「落ちる」は金額の主語だけ。客は「訪れる」
+
+  - name: 週刊誌調の語
+    pattern: '衝撃|驚愕|意外な真実|の正体|激変|ついに|真相'
+    kinds: [article, slide, external]
+    targets: [heading, body]
+    level: 推敲
+    fix: データが示す範囲の言葉に戻す
+
+  - name: 万円単位
+    pattern: '(?:単位[：:]\s*万円|（万円）|\(万円\))'
+    kinds: [slide, external, internal]
+    level: 推敲
+    fix: 財務・計数資料は千円単位で、表頭に（単位：千円）
+
+  - name: 税込の併記
+    pattern: '税込'
+    kinds: [contract]
+    level: 要確認
+    fix: 契約書の金額は税抜きで示し「（税抜き）」と明記。税込は併記しない
+
+  - name: p値を有意水準と呼んでいる
+    pattern: '有意水準は\s*0\.\d+'
+    level: NG
+    fix: 0.37のような値はp値。本文では「偶然でも起こりうる程度の関係」と言い換える
+
+  - name: 日付の現在進行形
+    pattern: '(?:現在|今後)?調整中|検討中です|予定です（未定）'
+    kinds: [article, slide, external]
+    level: 要確認
+    fix: 資料の中に現在進行形を残さない
+
+  - name: 統計用語を本文に直置き
+    pattern: '標準化β|Shapley|決定係数|R²|R\^2|平均限界効果'
+    kinds: [slide, article]
+    targets: [body, heading, caption]
+    level: 推敲
+    fix: 平易な言い換えを本文に置き、手法名は脚注へ
