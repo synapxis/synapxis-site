@@ -1,12 +1,11 @@
 # synapxis.jp の記事を反映する前の関門。
-# insights/ を変更するプルリクエストで自動的に走り、NG があればマージできない状態にする
+# すべてのプルリクエストで走り、NG があればマージできない状態にする
 # （GitHub の Settings → Branches で main に「Require status checks」を設定して有効になる）。
+# 記事を含まないプルリクエスト（業界動向の日次更新など）は記事の検査が0件で通過する。
+# 必須チェックにしたとき、走らないプルリクエストが永久に待ちにならないよう、パスで絞らない。
 name: insights-gate
 on:
   pull_request:
-    paths:
-      - 'insights/**'
-      - 'tools/check/**'
 jobs:
   gate:
     runs-on: ubuntu-latest
