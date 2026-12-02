@@ -126,6 +126,9 @@ def main():
     ap.add_argument('--all', action='store_true')
     ap.add_argument('--no-render', action='store_true')
     ap.add_argument('--out', default='')
+    ap.add_argument('--allow-restore', action='store_true',
+                    default='復元' in os.environ.get('PR_TITLE', ''),
+                    help='意図して過去の文を戻す場合（PRの題名に【復元】を入れても有効）')
     a = ap.parse_args()
     rules = sc.load_rules([os.path.join(HERE, 'rules.yaml'), os.environ.get('SYNAPXIS_PRIVATE_RULES', '')])
     files = changed_files(a.base, a.all)
@@ -156,9 +159,12 @@ def main():
                 lines.append(f'- [要確認] 消えた文 {len(gone)} / 増えた文 {len(news - olds)}（主な消えた文）')
                 lines += [f'  - {s[:80]}' for s in gone[:5]]
             back = reverted(f, a.base, news)
-            if back:
+            if back and a.allow_restore:
+                lines.append('- [要確認] 過去の版で消した文を戻している（復元の指定あり。意図どおりの復元か）')
+                lines += [f'  - {s[:80]}' for s in back[:5]]
+            elif back:
                 ng += 1
-                lines.append('- [NG] 先祖返り：過去の版で消した文が戻っている（古いファイルで上書きしていないか）')
+                lines.append('- [NG] 先祖返り：過去の版で消した文が戻っている（古いファイルで上書きしていないか。意図した復元なら、プルリクエストの題名に【復元】を入れる）')
                 lines += [f'  - {s[:80]}' for s in back[:5]]
         else:
             lines.append('- 新規の記事（比較元なし）')
