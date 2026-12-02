@@ -27,6 +27,7 @@ class Block:
     text: str
     kind: str = 'body'  # body / heading / note / footnote / comment / caption
     size_pt: float | None = None
+    size_exempt: bool = False  # 表紙・締め・見出しラベルなど、文字サイズの規則の対象外
 
 
 @dataclass
@@ -82,6 +83,8 @@ def blocks_pptx(path):
     prs = Presentation(path)
     H = prs.slide_height
     out = []
+    n_slides = len(prs.slides)
+    note_heads = ('※', '注', '出典', '用語', '*', '母数', 'スクリプト', 'データ', '手法')
     for si, slide in enumerate(prs.slides, 1):
         for shp in slide.shapes:
             frames = []
@@ -98,10 +101,15 @@ def blocks_pptx(path):
                         continue
                     sizes = [r.font.size.pt for r in p.runs if r.font.size]
                     size = min(sizes) if sizes else None
-                    # 下端 12% より下にある箱は脚注・用語解説として扱う（文字サイズの規則の対象外）
-                    low = shp.top is not None and H and (shp.top > H * 0.88)
-                    kind = 'footnote' if low or t.startswith(('※', '注', '出典', '用語', '*')) else 'body'
-                    out.append(Block(f'スライド{si}', t, kind, size))
+                    top = shp.top if shp.top is not None else 0
+                    # 脚注・用語解説：下端 12% より下の箱、注記の書き出し、下半分に置いた 10.5pt 以下の注記
+                    low = H and top > H * 0.88
+                    small_low = H and top > H * 0.5 and size is not None and size <= 10.5
+                    kind = 'footnote' if low or small_low or t.startswith(note_heads) else 'body'
+                    # 文字サイズの規則の対象外：表紙と締めのスライド、上端の短いラベル（章名・CONFIDENTIAL など）
+                    label = H and top < H * 0.15 and len(t) <= 16 and size is not None and size <= 12
+                    exempt = si == 1 or si == n_slides or bool(label)
+                    out.append(Block(f'スライド{si}', t, kind, size, exempt))
         if slide.has_notes_slide:
             nt = slide.notes_slide.notes_text_frame.text.strip()
             if nt:
@@ -154,6 +162,9 @@ def extract(path):
 
 # ---------------------------------------------------------------- 規則の適用
 
+RECIPIENTS = {}  # ファイル名の顧客コード → 送付先の社名の正規表現（非公開の規則の recipients から読む）
+
+
 def load_rules(paths):
     rules = []
     for p in paths:
@@ -162,7 +173,19 @@ def load_rules(paths):
         txt = open(p, encoding='utf-8').read()
         data = yaml.safe_load(txt) if yaml else json.loads(txt)
         rules += data.get('rules', [])
+        RECIPIENTS.update(data.get('recipients', {}) or {})
     return rules
+
+
+def recipient_pattern(path, given=''):
+    """送付先の社名。--recipient で明示するか、ファイル名 SynapXis_<顧客コード>_ から引く。"""
+    if given:
+        return re.compile(given)
+    base = os.path.basename(path)
+    for code, pat in RECIPIENTS.items():
+        if re.search(rf'SynapXis_{re.escape(code)}_', base, re.I):
+            return re.compile(pat)
+    return None
 
 
 def applies(rule, kind):
@@ -170,9 +193,10 @@ def applies(rule, kind):
     return not k or kind in k or 'all' in k
 
 
-def run(path, kind, rules, min_pt=13.0):
+def run(path, kind, rules, min_pt=13.0, recipient=''):
     blocks = extract(path)
     found = []
+    rcp = recipient_pattern(path, recipient)
     for r in rules:
         if not applies(r, kind):
             continue
@@ -183,6 +207,9 @@ def run(path, kind, rules, min_pt=13.0):
             if b.kind not in targets:
                 continue
             for m in pat.finditer(b.text):
+                # 送付先そのものの社名は「他社名」「顧客の実名」の対象外
+                if rcp and r.get('skip_recipient', True) and rcp.fullmatch(m.group(0)):
+                    continue
                 ctx = b.text[max(0, m.start() - 20): m.end() + 20]
                 if unless and unless.search(ctx):
                     continue
@@ -195,7 +222,7 @@ def run(path, kind, rules, min_pt=13.0):
                 found.append(Finding('推敲', '本文の太字', b.where, b.text[:40], '記事本文では太字を使わない'))
     if ext == '.pptx':
         for b in blocks:
-            if b.kind == 'body' and b.size_pt and b.size_pt < min_pt:
+            if b.kind == 'body' and b.size_pt and b.size_pt < min_pt and not b.size_exempt:
                 found.append(Finding('NG', f'本文{min_pt:g}pt未満', b.where, f'{b.size_pt:g}pt: {b.text[:40]}',
                                      '本文要素は13pt前後を下限にする（用語解説・脚注は対象外）'))
     if ext == '.docx' and kind in ('contract', 'external'):
@@ -204,6 +231,9 @@ def run(path, kind, rules, min_pt=13.0):
                 found.append(Finding('要確認', 'コメントの宛先', b.where, b.text[:80],
                                      '相手に向けたコメントだけが残っているか。手の内・当社都合が透けないか'))
     # 同じ語の近接重複（同一文で4字以上の語が2回）。文書全体で頻出する語は主題語として除く
+    # 契約書は同じ語を繰り返して特定するのが作法なので対象外
+    if kind == 'contract':
+        return blocks, found
     from collections import Counter
     freq = Counter(w for b in blocks if b.kind in ('body', 'heading') for w in re.findall(r'[一-龥ァ-ヴー]{4,}', b.text))
     for b in blocks:
@@ -236,12 +266,13 @@ def main():
     ap.add_argument('--rules', default=os.path.join(here, 'rules.yaml'))
     ap.add_argument('--extra-rules', default=os.environ.get('SYNAPXIS_PRIVATE_RULES', ''))
     ap.add_argument('--min-pt', type=float, default=13.0)
+    ap.add_argument('--recipient', default='', help='送付先の社名（正規表現）。他社名・顧客名の検出から外す')
     ap.add_argument('--json')
     a = ap.parse_args()
     rules = load_rules([a.rules, a.extra_rules])
     allf, ng = {}, 0
     for p in a.files:
-        _, found = run(p, a.kind, rules, a.min_pt)
+        _, found = run(p, a.kind, rules, a.min_pt, a.recipient)
         allf[p] = [asdict(f) for f in found]
         ng += sum(f.level == 'NG' for f in found)
         print(report(p, found))
