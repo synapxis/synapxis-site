@@ -1,0 +1,19 @@
+# 非公開の規則（このファイルは公開リポジトリに置かない）
+# 実際の値はスキル側の private_rules.yaml に置き、SYNAPXIS_PRIVATE_RULES で読み込む。
+rules:
+  - name: 他社名・協業候補の混入
+    pattern: '（社名1）|（社名2）'
+    kinds: [external, slide]
+    level: NG
+    fix: 送付先以外の協業候補・同業他社の社名を書かない。「貴社」で書く
+
+  - name: 顧客の実名
+    pattern: '（顧客名1）|（顧客名2）'
+    kinds: [external, article]
+    level: NG
+    fix: 「顧客A社」などに匿名化する（クライアント自身に渡す分析は除く）
+
+  - name: 機密のベンチマーク
+    pattern: '（機密の数値やフレーズ）'
+    level: NG
+    fix: 自社の機密を対外に出さない
