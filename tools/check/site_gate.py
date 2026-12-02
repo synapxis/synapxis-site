@@ -2,7 +2,7 @@
 """synapxis.jp へ反映する前の関門。
 
 変更された記事（insights/*.html）について、反映前の版（既定は origin/main）と比べて
-  1. 数値の突合   … 本文から消えた数字・新しく現れた数字を一覧にする（納品済みの数値を黙って変えない）
+  1. 数値の突合   … 本文から消えた数字・新しく現れた数字を一覧にする（数字を黙って変えない）
   2. 作法の機械チェック … synapxis_check.py の規則
   3. 構造の確認   … リンク切れ・シェア画像・サイトマップと記事一覧への掲載・公開フォルダの不要ファイル
   4. はみ出し     … Playwright があれば、明暗×PC・スマホで横はみ出しを検出
@@ -145,7 +145,7 @@ def main():
             na, nb = numbers(article_text(old)), numbers(article_text(open(f, encoding='utf-8').read()))
             lost, gained = na - nb, nb - na
             if lost or gained:
-                lines.append('- [要確認] 数値の出入り（納品済みの数値は差し替えない。消えた数字・増えた数字が意図どおりか）')
+                lines.append('- [要確認] 数値の出入り（消えた数字・増えた数字が意図どおりか。記事の誤りは正しい値に直し、プルリクエストに理由を書く）')
                 if lost:
                     lines.append('  - 消えた: ' + '、'.join(f'{k}×{v}' if v > 1 else k for k, v in lost.items()))
                 if gained:
