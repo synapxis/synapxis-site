@@ -26,8 +26,8 @@
    "title": "飲食SaaS 市場ウォッチ｜業界動向｜株式会社SynapXis",
    "description": "飲食向けSaaSの機能ごとの動き、SaaS全体（宿泊・美容向けを含む）の動きを、公表情報から出典付きで整理した読み物です。日次ヘッドラインは毎朝、機能別のまとめは月末で締めて翌月上旬に更新します。",
    "hl": true,
-   "hash": "62d55ba7a976dc39",
-   "modified": "2026-12-06"
+   "hash": "a04158b7ba9c1c39",
+   "modified": "2026-12-07"
   },
   "daily": {
    "id": "headline",
@@ -36,8 +36,8 @@
    "title": "日次ヘッドライン｜飲食SaaS 市場ウォッチ｜株式会社SynapXis",
    "description": "飲食SaaSと周辺の動きを、毎朝まとめて載せます。各項目の「見立て」は事実ではなく当方の見解です。",
    "hl": true,
-   "hash": "e6129c80aee4c25b",
-   "modified": "2026-12-06"
+   "hash": "cabfadf1cd414309",
+   "modified": "2026-12-07"
   },
   "overview": {
    "id": "f-overview",
@@ -66,8 +66,8 @@
    "title": "予約・顧客管理｜飲食SaaS 市場ウォッチ｜株式会社SynapXis",
    "description": "予約・顧客管理：台帳は無料へ、入口はAIへ。予約台帳、顧客台帳、予約の一元管理、AI電話を含みます。台帳では12社（主領域）・13サービスを登録しています。",
    "hl": false,
-   "hash": "68f20762ce1b007a",
-   "modified": "2026-12-06"
+   "hash": "8eac3a17f0a90add",
+   "modified": "2026-12-07"
   },
   "pos": {
    "id": "f-pos",
