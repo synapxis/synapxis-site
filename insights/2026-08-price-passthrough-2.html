@@ -7,7 +7,15 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-G8JMDY6XNQ');
+  // 自分の端末の印：?internal=1 を一度開いたブラウザは内部トラフィックとして送る（?internal=0 で解除）
+  gtag('config', 'G-G8JMDY6XNQ', (function () {
+    try {
+      var q = location.search;
+      if (/[?&]internal=1(&|$)/.test(q)) localStorage.setItem('sx_internal', '1');
+      if (/[?&]internal=0(&|$)/.test(q)) localStorage.removeItem('sx_internal');
+      return localStorage.getItem('sx_internal') === '1' ? { traffic_type: 'internal' } : {};
+    } catch (e) { return {}; }
+  })());
 </script>
 
 <meta charset="utf-8">
