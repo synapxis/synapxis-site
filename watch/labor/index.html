@@ -11,8 +11,8 @@
   gtag('config', 'G-G8JMDY6XNQ', (function () {
     try {
       var q = location.search;
-      if (/[?&]internal=1(&|$)/.test(q)) localStorage.setItem('sx_internal', '1');
-      if (/[?&]internal=0(&|$)/.test(q)) localStorage.removeItem('sx_internal');
+      if (/[?&]internal=1(?!\d)/.test(q)) localStorage.setItem('sx_internal', '1');
+      if (/[?&]internal=0(?!\d)/.test(q)) localStorage.removeItem('sx_internal');
       return localStorage.getItem('sx_internal') === '1' ? { traffic_type: 'internal' } : {};
     } catch (e) { return {}; }
   })());
