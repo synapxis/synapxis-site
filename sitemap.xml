@@ -206,4 +206,10 @@
     <loc>https://synapxis.jp/watch/sources/</loc>
     <lastmod>2026-12-11</lastmod>
   </url>
+  <url>
+    <loc>https://synapxis.jp/insights/2026-12-sauna-chiho.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.9</priority>
+  </url>
 </urlset>
