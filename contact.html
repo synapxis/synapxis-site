@@ -349,6 +349,8 @@ document.querySelectorAll('.mailto').forEach(function(el){
       headers: { 'Accept': 'application/json' }
     }).then(function(res){
       if(res.ok){
+        // 送信の成功をGA4に送る（キーイベント用。入力内容は送らない）
+        if(typeof gtag === 'function'){ gtag('event', 'generate_lead', { form_id: 'cf' }); }
         form.style.display = 'none';
         show('送信しました。3営業日以内にご連絡します。', false);
         msg.style.display = 'block';
