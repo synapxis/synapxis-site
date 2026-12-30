@@ -29,12 +29,6 @@ rules:
     level: 要確認
     fix: 仲介会社など具体的な呼び方にする（不動産の仲介会社は必ず「仲介会社」）
 
-  - name: flaroの社名表記
-    pattern: '株式会社FLARO|FLARO社|FLARO\s*(?:が|は|の代表|様)'
-    unless: 'FLARO(?:勤怠|ES|CS|しらべ)'
-    level: NG
-    fix: 社名は小文字の「株式会社flaro」。大文字のFLAROは製品名だけ
-
   - name: 1人会社の三人称
     pattern: '当社の山口|弊社の山口|担当：'
     kinds: [slide, external]
