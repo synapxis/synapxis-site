@@ -13,7 +13,7 @@ python3 tools/check/synapxis_check.py 対象ファイル --kind article|slide|co
   非公開の `private_rules.yaml` を `SYNAPXIS_PRIVATE_RULES` で渡す
 - PPTX は本文 13pt 未満を NG にする。次は対象外：下端の脚注・用語解説、下半分に置いた 10.5pt 以下の注記、
   「母数」「出典」「注」「※」などで始まる注記、表紙と締めのスライド、上端の短いラベル（章名・CONFIDENTIAL）
-- 送付先の社名は「他社名」「顧客の実名」から外す。`--recipient 'トレタ|TORETA'` で明示するか、
+- 送付先の社名は「他社名」「顧客の実名」から外す。`--recipient '（社名）|（英字表記）'` で明示するか、
   ファイル名 `SynapXis_<顧客コード>_` と非公開の規則の `recipients` の対応から自動で引く
 - 契約書（--kind contract）は語の近接重複を見ない（同じ語の繰り返しで特定するのが契約書の作法のため）
 - DOCX はコメントを全件列挙し、相手宛てか・手の内が透けないかの確認を促す
