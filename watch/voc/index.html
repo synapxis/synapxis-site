@@ -62,7 +62,7 @@
 .wx-main{flex:1;min-width:0;padding:32px 0 88px 48px}
 .wx .page{display:none;max-width:820px}.wx .page.on{display:block}
 .wx .kicker{font-family:"JetBrains Mono",monospace;color:var(--wac);font-size:13px;letter-spacing:.12em}
-.wx h1{font-size:clamp(24px,3vw,32px);line-height:1.5;margin:8px 0 10px;color:var(--wfg);font-weight:900}
+.wx h1{text-wrap:balance;word-break:auto-phrase;font-size:clamp(24px,3vw,32px);line-height:1.5;margin:8px 0 10px;color:var(--wfg);font-weight:900}
 .wx .lead{font-size:17px;color:var(--wtx);margin:0 0 24px}
 .wx h2{font-size:22px;margin:44px 0 12px;padding-bottom:8px;border-bottom:2px solid var(--wac);color:var(--wfg)}
 .wx h3{font-size:18px;margin:30px 0 8px;color:var(--wfg)}
@@ -77,10 +77,10 @@
 .wx .view .vl{font-size:12px;font-weight:700;color:var(--wac);letter-spacing:.06em}
 .wx .fig{margin:20px 0}.wx .fig figcaption{font-size:13px;color:var(--wmut);margin-top:6px}
 .wx .chart{width:100%;height:auto;display:block}
-.wx .chart .ct{font-size:15px;font-weight:700;fill:var(--wfg)}.wx .chart .cu,.wx .chart .cn{font-size:12px;fill:var(--wmut)}
-.wx .chart .cl{font-size:13px;fill:var(--wfg)}.wx .chart .cv{font-size:12.5px;fill:var(--wmut)}
+.wx .chart .ct{font-size:15px;font-weight:700;fill:var(--wfg)}.wx .chart .cu,.wx .chart .cn{font-size:13px;fill:var(--wmut)}
+.wx .chart .cl{font-size:13px;fill:var(--wfg)}.wx .chart .cv{font-size:13px;fill:var(--wmut)}
 .wx .chart .bar{fill:var(--wbarlo)}.wx .chart .bar.hl{fill:var(--wbar)}
-.wx .chart .box{fill:var(--wnote);stroke:var(--wac);stroke-width:1.2}.wx .chart .bt{font-size:14px;font-weight:700;fill:var(--wfg)}.wx .chart .bs{font-size:12px;fill:var(--wmut)}
+.wx .chart .box{fill:var(--wnote);stroke:var(--wac);stroke-width:1.2}.wx .chart .bt{font-size:14px;font-weight:700;fill:var(--wfg)}.wx .chart .bs{font-size:13px;fill:var(--wmut)}
 .wx .chart .arr{stroke:var(--wac);stroke-width:2;fill:none}
 .wx .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:16px 0}
 .wx .card{border:1px solid var(--wln);border-radius:16px;padding:18px 20px;display:block;color:var(--wfg);background:var(--card);transition:transform .25s,box-shadow .25s,border-color .25s}
@@ -99,7 +99,7 @@
   #wmenu{display:block}
   .wx-bar .in{padding:12px 20px}
   .wx-bar .upd{order:3;flex-basis:100%;margin-top:-6px}
-  .wx .fig{overflow-x:auto}
+  .wx .fig{overflow-x:auto}@media(max-width:700px){  .wx .fig::before{content:"図は横に動かせます →";display:block;position:sticky;left:0;font-size:13px;color:var(--wmut);margin-bottom:4px}}
   .wx .fig .chart{min-width:600px}
   .wx-lay{padding:0 20px}
   .wx nav.side{position:fixed;left:0;top:var(--hh,73px);z-index:45;max-height:none;height:calc(100vh - var(--hh,73px));background:var(--bg);transform:translateX(-100%);transition:transform .2s;width:84vw;max-width:320px;padding:20px 16px 40px;box-shadow:0 18px 40px rgba(15,23,42,.2)}
@@ -109,7 +109,7 @@
   .wx td.k{white-space:normal;min-width:84px}
 }
 </style>
-<script type="application/ld+json" id="watch-ld">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://synapxis.jp/watch/voc/#page", "url": "https://synapxis.jp/watch/voc/", "name": "VoC・口コミ｜飲食業界・SaaS 市場ウォッチ｜株式会社SynapXis", "headline": "VoC・口コミ：アンケートと口コミの間をAIが埋める", "description": "VoC・口コミ：アンケートと口コミの間をAIが埋める。覆面調査、来店客アンケート、口コミの収集・返信・分析を含みます。", "inLanguage": "ja", "dateModified": "2026-12-30", "publisher": {"@type": "Organization", "name": "株式会社SynapXis", "url": "https://synapxis.jp/"}, "breadcrumb": {"@id": "https://synapxis.jp/watch/voc/#breadcrumb"}, "isPartOf": {"@type": "CollectionPage", "@id": "https://synapxis.jp/watch/#page", "url": "https://synapxis.jp/watch/"}}, {"@type": "BreadcrumbList", "@id": "https://synapxis.jp/watch/voc/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://synapxis.jp/"}, {"@type": "ListItem", "position": 2, "name": "業界動向", "item": "https://synapxis.jp/watch/"}, {"@type": "ListItem", "position": 3, "name": "VoC・口コミ", "item": "https://synapxis.jp/watch/voc/"}]}]}</script>
+<script type="application/ld+json" id="watch-ld">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://synapxis.jp/watch/voc/#page", "url": "https://synapxis.jp/watch/voc/", "name": "VoC・口コミ｜飲食業界・SaaS 市場ウォッチ｜株式会社SynapXis", "headline": "VoC・口コミ：アンケートと口コミの間をAIが埋める", "description": "VoC・口コミ：アンケートと口コミの間をAIが埋める。覆面調査、来店客アンケート、口コミの収集・返信・分析を含みます。", "inLanguage": "ja", "dateModified": "2027-01-02", "publisher": {"@type": "Organization", "name": "株式会社SynapXis", "url": "https://synapxis.jp/"}, "breadcrumb": {"@id": "https://synapxis.jp/watch/voc/#breadcrumb"}, "isPartOf": {"@type": "CollectionPage", "@id": "https://synapxis.jp/watch/#page", "url": "https://synapxis.jp/watch/"}}, {"@type": "BreadcrumbList", "@id": "https://synapxis.jp/watch/voc/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://synapxis.jp/"}, {"@type": "ListItem", "position": 2, "name": "業界動向", "item": "https://synapxis.jp/watch/"}, {"@type": "ListItem", "position": 3, "name": "VoC・口コミ", "item": "https://synapxis.jp/watch/voc/"}]}]}</script>
 </head>
 <body>
 <header class="sx-header">
@@ -120,20 +120,20 @@
 </div>
 </header>
 <main class="wx">
-<div class="wx-bar"><div class="in"><span class="ttl">飲食業界・SaaS 市場ウォッチ</span><span class="upd">2026年12月30日更新</span><button type="button" id="wmenu" aria-controls="side" aria-expanded="false">目次</button></div></div>
+<div class="wx-bar"><div class="in"><span class="ttl">飲食業界・SaaS 市場ウォッチ</span><span class="upd">2027年1月2日更新</span><button type="button" id="wmenu" aria-controls="side" aria-expanded="false">目次</button></div></div>
 <div class="wx-lay">
 <nav class="side" id="side" aria-label="市場ウォッチの目次"><div class="ng"><div class="nt">はじめに</div><a href="/watch/" class="nl l1" data-p="top">トップ</a><a href="/watch/daily/" class="nl l1" data-p="headline">日次ヘッドライン</a></div><div class="ng"><div class="nt">飲食店の動向</div><a href="/watch/industry/" class="nl l1" data-p="s-industry">市況・倒産・M&amp;A</a></div><div class="ng"><div class="nt">飲食SaaS 機能別トレンド</div><a href="/watch/overview/" class="nl l1" data-p="f-overview">概観：領域と価格のいま</a><a href="/watch/order/" class="nl l2" data-p="f-mo">モバイルオーダー</a><a href="/watch/rsv/" class="nl l2" data-p="f-rsv">予約・顧客管理</a><a href="/watch/pos/" class="nl l2" data-p="f-pos">POS・会計</a><a href="/watch/bi/" class="nl l2" data-p="f-bi">多店舗管理・日次決算</a><a href="/watch/labor/" class="nl l2" data-p="f-kintai">勤怠・シフト</a><a href="/watch/supply/" class="nl l2" data-p="f-hatchu">発注・在庫・原価</a><a href="/watch/voc/" class="nl l2 on" data-p="f-voc" aria-current="page">VoC・口コミ</a><a href="/watch/promo/" class="nl l2" data-p="f-shukyaku">集客・販促・MEO</a><a href="/watch/haccp/" class="nl l2" data-p="f-haccp">衛生・HACCP</a><a href="/watch/ai/" class="nl l2" data-p="f-ai">横断テーマ：AIとMCP</a></div><div class="ng"><div class="nt">SaaS全体の動向</div><a href="/watch/market/" class="nl l1" data-p="s-market">市場規模と資金の流れ</a><a href="/watch/pricing/" class="nl l1" data-p="s-pricing">料金はAIで変わる</a><a href="/watch/hospitality/" class="nl l1" data-p="s-service">宿泊・美容向けSaaS</a></div><div class="ng"><div class="nt">資料</div><a href="/watch/sources/" class="nl l1" data-p="src">台帳と出典</a></div></nav>
 <div class="wx-main"><section class="page on" id="p-f-voc" data-title="VoC・口コミ">
 <div class="kicker">機能別トレンド</div>
 <h1>VoC・口コミ：アンケートと口コミの間をAIが埋める</h1>
-<p class="lead">覆面調査、来店客アンケート、口コミの収集・返信・分析を含みます。</p>
+<p class="lead">VoCは「顧客の声」のことです。覆面調査、来店客アンケート、口コミの収集・返信・分析を含みます。</p>
 <figure class="fig"><svg class="chart flow" viewBox="0 0 680 132" role="img" aria-label="VoCサービスの新しい流れ"><text x="2" y="16" class="ct">VoCサービスの新しい流れ</text><rect x="0.0" y="30" width="153.5" height="92" rx="6" class="box"/><text x="76.8" y="58" class="bt" text-anchor="middle">聞く</text><text x="76.8" y="82" class="bs" text-anchor="middle">店頭QR・</text><text x="76.8" y="99" class="bs" text-anchor="middle">NFCのアンケート</text><path d="M157.5 76 l12 0 m-5 -5 l5 5 l-5 5" class="arr"/><rect x="175.5" y="30" width="153.5" height="92" rx="6" class="box"/><text x="252.2" y="58" class="bt" text-anchor="middle">書かせる</text><text x="252.2" y="82" class="bs" text-anchor="middle">AIが口コミの下書き</text><path d="M333.0 76 l12 0 m-5 -5 l5 5 l-5 5" class="arr"/><rect x="351.0" y="30" width="153.5" height="92" rx="6" class="box"/><text x="427.8" y="58" class="bt" text-anchor="middle">読む</text><text x="427.8" y="82" class="bs" text-anchor="middle">書かれなかった声も分析</text><path d="M508.5 76 l12 0 m-5 -5 l5 5 l-5 5" class="arr"/><rect x="526.5" y="30" width="153.5" height="92" rx="6" class="box"/><text x="603.2" y="58" class="bt" text-anchor="middle">返す</text><text x="603.2" y="82" class="bs" text-anchor="middle">店ごとの改善点</text></svg><figcaption>2026年に出てきた新しいサービスはこの流れで設計されている（当方作成）</figcaption></figure>
 <ul>
-<li><b>口コミの下書きをAIが作るサービスが出ました。</b>口コミロボ（2026年9月）は、QRやNFCのアンケート回答からGoogle口コミの下書きを作ります。Okotae AIは、店頭アンケートの声を口コミにつなげ、書かれなかった声も全店横断で分析します。</li>
-<li><b>覆面調査の大手はAIで原価を下げています。</b>MS&amp;Consultingは、AIでレポートのチェック費用を、LINEで調査員の割り当て費用を下げ、営業利益を大きく伸ばしました。</li>
-<li><b>生成AIでテキストを読む動きも広がっています。</b>エモーションテックのTopicScanは、生成AIと統計解析でVoCのテキストを分類・分析します（2025年10月）。</li>
+<li><b>口コミの下書きをAIが作るサービスが出ました。</b>口コミロボ（2026年9月）は、QRやNFCのアンケート回答からGoogle口コミの下書きを作ります（<a href="https://dxmagazine.jp/?p=223634">DXマガジン</a>）。Okotae AIは、店頭アンケートの声を口コミにつなげ、書かれなかった声も全店横断で分析します（<a href="https://webtan.impress.co.jp/r/prtimes/items/000000003.000176140">Web担当者Forum</a>）。</li>
+<li><b>覆面調査の大手は、収益性を改善しました。</b>MS&amp;Consultingの2027年2月期上半期（2026年3〜8月）は、売上収益が前年同期比5.1%増の13億700万円、営業利益が約2.2倍の1億5,000万円でした（<a href="https://kabutan.jp/news/?b=k202610150131">株探</a>）。</li>
+
 </ul>
-<h3>主な企業とサービス（7社）</h3><div class="tbl"><table><tr><th>企業</th><th>主なサービス</th><th>この領域が主か副か</th></tr><tr><td>SweetLeap</td><td><a href="https://dxmagazine.jp/?p=223634">口コミロボ</a></td><td>主</td></tr><tr><td>MS&amp;Consulting</td><td><a href="https://assets.finboard.net/tdnet-filings/20260410501672.pdf">ミステリーショッピングリサーチ（MSR）</a></td><td>主</td></tr><tr><td>TENARAI</td><td><a href="https://webtan.impress.co.jp/r/prtimes/items/000000003.000176140">Okotae AI（ベータ版）</a></td><td>主</td></tr><tr><td>エモーションテック</td><td><a href="https://initial.inc/companies/A-12750">EmotionTech（CX/EX）／TopicScan</a></td><td>主</td></tr><tr><td>ファンくる</td><td><a href="https://initial.inc/companies/A-33373">ファンくる（CXマネジメント・覆面調査）</a></td><td>主</td></tr><tr><td>mov</td><td><a href="https://webtan.impress.co.jp/r/prtimes/items/000001059.000024246">口コミコム</a></td><td>副</td></tr><tr><td>ゼロプレイス</td><td><a href="https://webtan.impress.co.jp/r/prtimes/items/000000084.000166888">Event Lead PLUS（ELP）</a></td><td>副</td></tr></table></div><p class="src">出典：飲食SaaS市場ウォッチ台帳v6（企業マスタ）。この領域はサービス台帳が未整備のため、企業マスタから載せています。</p>
+<h3>主な企業とサービス（7社）</h3><div class="tbl"><table><tr><th>企業</th><th>主なサービス</th><th>この領域が主か副か</th></tr><tr><td>SweetLeap</td><td><a href="https://dxmagazine.jp/?p=223634">口コミロボ</a></td><td>主</td></tr><tr><td>MS&amp;Consulting</td><td><a href="https://assets.finboard.net/tdnet-filings/20260410501672.pdf">ミステリーショッピングリサーチ（MSR）</a></td><td>主</td></tr><tr><td>TENARAI</td><td><a href="https://webtan.impress.co.jp/r/prtimes/items/000000003.000176140">Okotae AI（ベータ版）</a></td><td>主</td></tr><tr><td>エモーションテック</td><td><a href="https://initial.inc/companies/A-12750">EmotionTech（CX/EX）／TopicScan</a></td><td>主</td></tr><tr><td>ファンくる</td><td><a href="https://initial.inc/companies/A-33373">ファンくる（CXマネジメント・覆面調査）</a></td><td>主</td></tr><tr><td>mov</td><td><a href="https://webtan.impress.co.jp/r/prtimes/items/000001059.000024246">口コミコム</a></td><td>副</td></tr><tr><td>ゼロプレイス</td><td><a href="https://webtan.impress.co.jp/r/prtimes/items/000000084.000166888">Event Lead PLUS（ELP）</a></td><td>副</td></tr></table></div><p class="src">出典：飲食SaaS市場ウォッチ台帳（当方調べ）。この領域は、サービスごとではなく企業ごとに載せています。</p>
 <div class="view"><div class="vl">当方の見立て</div><p>声を集める仕組みは真似されやすく、各社の差は「集めた声をどう読むか」に移っています。新しい2つのサービスも既存の調査会社も、分析の側を打ち出しています。</p></div>
 
 <div class="pn"><a href="/watch/supply/">← 発注・在庫・原価</a><a href="/watch/promo/">集客・販促・MEO →</a></div></section></div>

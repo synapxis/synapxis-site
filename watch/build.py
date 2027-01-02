@@ -157,7 +157,7 @@ def main():
             if 'id="hl-all"' in page:
                 page = put_block(page, "hl-all", render_all(items))
             if 'id="hl-top"' in page:
-                page = put_block(page, "hl-top", "".join(item(h) for h in items[:4]))
+                page = put_block(page, "hl-top", render_all(items[:4]))
 
         fp = fingerprint(page)
         if fp != meta.get("hash") or not meta.get("modified"):
